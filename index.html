@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SleepCalc - Optimal Sleep Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <header>
+            <h1>🌙 SleepCalc</h1>
+            <p class="subtitle">Calculate your optimal sleep times based on 90-minute cycles</p>
+        </header>
+
+        <main>
+            <!-- Wake Up Time Calculator -->
+            <section class="calculator">
+                <h2>When should I go to bed?</h2>
+                <p class="description">Enter when you want to wake up, and we'll calculate the best times to fall asleep.</p>
+                
+                <div class="input-group">
+                    <label for="wakeTime">Wake up time:</label>
+                    <input type="time" id="wakeTime" value="07:00">
+                </div>
+                
+                <button onclick="calculateBedtime()">Calculate Bedtime</button>
+                
+                <div id="bedtimeResults" class="results hidden">
+                    <h3>🛏️ Optimal Bedtimes</h3>
+                    <p class="note">(includes 15 min to fall asleep)</p>
+                    <div id="bedtimeList" class="time-list"></div>
+                </div>
+            </section>
+
+            <!-- Go to Bed Calculator -->
+            <section class="calculator">
+                <h2>When should I wake up?</h2>
+                <p class="description">Enter when you're going to bed, and we'll calculate the best times to wake up.</p>
+                
+                <div class="input-group">
+                    <label for="bedTime">Going to bed at:</label>
+                    <input type="time" id="bedTime">
+                </div>
+                
+                <button onclick="calculateWakeTime()">Calculate Wake Time</button>
+                
+                <div id="wakeResults" class="results hidden">
+                    <h3>⏰ Optimal Wake Times</h3>
+                    <p class="note">(15 min to fall asleep + sleep cycles)</p>
+                    <div id="wakeList" class="time-list"></div>
+                </div>
+            </section>
+
+            <!-- Sleep Hygiene Tips -->
+            <section class="tips">
+                <h2>💤 Sleep Hygiene Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <span class="tip-icon">🌡️</span>
+                        <h4>Cool Room</h4>
+                        <p>Keep your bedroom between 60-67°F (15-19°C) for optimal sleep.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">📵</span>
+                        <h4>No Screens</h4>
+                        <p>Avoid blue light 1 hour before bed. Use night mode if necessary.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">☕</span>
+                        <h4>Limit Caffeine</h4>
+                        <p>No caffeine after 2 PM. It stays in your system for hours.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">🧘</span>
+                        <h4>Relax</h4>
+                        <p>Try meditation, reading, or gentle stretching before bed.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">⏰</span>
+                        <h4>Consistent Schedule</h4>
+                        <p>Go to bed and wake up at the same time every day.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">🌙</span>
+                        <h4>Dark Room</h4>
+                        <p>Use blackout curtains or an eye mask to block light.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Sleep Cycles -->
+            <section class="about">
+                <h2>ℹ️ About Sleep Cycles</h2>
+                <p>Sleep occurs in cycles of approximately <strong>90 minutes</strong>. Each cycle includes:</p>
+                <ul>
+                    <li><strong>Stage 1-2 (Light Sleep):</strong> Transition and light sleep phases</li>
+                    <li><strong>Stage 3 (Deep Sleep):</strong> Restorative sleep for body recovery</li>
+                    <li><strong>REM Sleep:</strong> Dreaming phase, important for memory and mood</li>
+                </ul>
+                <p class="highlight">Waking up at the end of a cycle helps you feel more refreshed!</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with 💙 for better sleep</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
